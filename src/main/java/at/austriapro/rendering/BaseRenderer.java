@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import at.austriapro.rendering.xpath.LocalNameDocumentHelper;
 import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -26,14 +27,11 @@ import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.type.PdfaConformanceEnum;
 
-import at.austriapro.rendering.xpath.LocalNameDocumentHelper;
-
 /**
  * Created by Paul on 29.10.2015.
  */
 public class BaseRenderer
 {
-
   protected String xmlDatePattern = "yyyy-MM-dd";
   protected String xmlNumberPattern = "#,###,##0.##";
   protected Locale xmlLocale = Locale.ENGLISH;
@@ -54,18 +52,18 @@ public class BaseRenderer
     return renderReport (jasperReport, xML, logo);
   }
 
-  public byte [] renderReport (final JasperReport jasperReport, final byte [] xML, final InputStream logo) throws Exception
+  public byte [] renderReport (final JasperReport jasperReport, final byte [] xML, final InputStream logo)
+                                                                                                           throws Exception
   {
     if (jasperReport == null)
-    {
       throw new RuntimeException ("jasperReport cannot be rendered!");
-    }
 
     final Map <String, Object> parameters = new HashMap <> ();
 
     // Set report locale
     parameters.put (JRParameter.REPORT_LOCALE, reportLocale);
-    parameters.put (JRXPathQueryExecuterFactory.PARAMETER_XML_DATA_DOCUMENT, LocalNameDocumentHelper.parseWithLocalNamesOnly (new ByteArrayInputStream (xML)));
+    parameters.put (JRXPathQueryExecuterFactory.PARAMETER_XML_DATA_DOCUMENT,
+                    LocalNameDocumentHelper.parseWithLocalNamesOnly (new ByteArrayInputStream (xML)));
     parameters.put (JRXPathQueryExecuterFactory.XML_DATE_PATTERN, this.xmlDatePattern);
     parameters.put (JRXPathQueryExecuterFactory.XML_NUMBER_PATTERN, this.xmlNumberPattern);
     parameters.put (JRXPathQueryExecuterFactory.XML_LOCALE, this.xmlLocale);
