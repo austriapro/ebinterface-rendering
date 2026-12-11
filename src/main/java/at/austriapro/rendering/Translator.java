@@ -46,17 +46,23 @@ public class Translator
     if (locale == null)
       throw new IllegalArgumentException ("Unable to proceed with empty locale");
 
-    TEXTS.setLocale (locale);
-
     final String transKey = key.toUpperCase (Locale.ROOT);
+    // The key usually comes from the rendered document - never log line breaks from it
+    final String sLogKey = transKey.replace ('\r', '_').replace ('\n', '_');
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Translating key " + transKey);
+      LOGGER.debug ("Translating key " + sLogKey);
 
-    final String translation = TEXTS.tr (transKey);
+    final String translation;
+    // The I18n instance is shared - locale and lookup must not interleave with other threads
+    synchronized (TEXTS)
+    {
+      TEXTS.setLocale (locale);
+      translation = TEXTS.tr (transKey);
+    }
 
     if (translation.equals (transKey))
-      LOGGER.error ("Unable to translate key " + transKey + " - now taking the key value as translation");
+      LOGGER.error ("Unable to translate key " + sLogKey + " - now taking the key value as translation");
     return translation;
   }
 }
