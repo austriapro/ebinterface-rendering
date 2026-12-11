@@ -20,12 +20,13 @@ import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.design.JasperDesign;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.query.JRXPathQueryExecuterFactory;
-import net.sf.jasperreports.engine.util.JRXmlUtils;
 import net.sf.jasperreports.engine.xml.JRXmlLoader;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.type.PdfaConformanceEnum;
+
+import at.austriapro.rendering.xpath.LocalNameDocumentHelper;
 
 /**
  * Created by Paul on 29.10.2015.
@@ -64,7 +65,7 @@ public class BaseRenderer
 
     // Set report locale
     parameters.put (JRParameter.REPORT_LOCALE, reportLocale);
-    parameters.put (JRXPathQueryExecuterFactory.PARAMETER_XML_DATA_DOCUMENT, JRXmlUtils.parse (new ByteArrayInputStream (xML)));
+    parameters.put (JRXPathQueryExecuterFactory.PARAMETER_XML_DATA_DOCUMENT, LocalNameDocumentHelper.parseWithLocalNamesOnly (new ByteArrayInputStream (xML)));
     parameters.put (JRXPathQueryExecuterFactory.XML_DATE_PATTERN, this.xmlDatePattern);
     parameters.put (JRXPathQueryExecuterFactory.XML_NUMBER_PATTERN, this.xmlNumberPattern);
     parameters.put (JRXPathQueryExecuterFactory.XML_LOCALE, this.xmlLocale);
