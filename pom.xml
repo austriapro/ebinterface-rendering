@@ -38,36 +38,14 @@
   <properties>
     <java.version>21</java.version>
     <barcode4j-version>2.1</barcode4j-version>
-    <batik-bridge-version>1.17</batik-bridge-version>
+    <batik-bridge-version>1.20</batik-bridge-version>
     <gettext-commons-version>0.9.8</gettext-commons-version>
-    <!-- Later versions don't work;
-      net.sf.jasperreports.engine.design.JRValidationException: Report design not valid : 
-        1. Unknown reprint group 'ItemGroup' for element.
-     -->
-    <jasperreports-version>6.5.1</jasperreports-version>
+    <jasperreports-version>6.21.5</jasperreports-version>
     <jasperreports-fonts-version>6.0.0</jasperreports-fonts-version>
-    <pdfbox-version>1.8.17</pdfbox-version>
     <ph-commons-version>12.9.1</ph-commons-version>
     <saxon-he-version>13.1</saxon-he-version>
-    <xmpcore-version>5.1.3</xmpcore-version>
   </properties>
 
-  <repositories>
-    <!-- Required for iText 2.1.7.js6 -->
-    <repository>
-      <id>jaspersoft-third-party</id>
-      <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
-    </repository>
-    <repository>
-      <id>jr-ce-releases</id>
-      <name>JasperReports CE Releases</name>
-      <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-releases</url>
-    </repository>
-    <repository>
-      <id>jr-snapshots</id>
-      <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-snapshots/</url>
-    </repository>
-  </repositories>
 
   <dependencyManagement>
     <dependencies>
@@ -92,34 +70,45 @@
       <artifactId>jasperreports</artifactId>
       <version>${jasperreports-version}</version>
       <exclusions>
+        <!-- Charts are not used -->
         <exclusion>
-          <groupId>javax.xml.stream</groupId>
-          <artifactId>stax-api</artifactId>
+          <groupId>org.jfree</groupId>
+          <artifactId>jfreechart</artifactId>
         </exclusion>
-        <!-- Part of the JDK; would clash with module java.xml -->
         <exclusion>
-          <groupId>stax</groupId>
-          <artifactId>stax-api</artifactId>
+          <groupId>org.jfree</groupId>
+          <artifactId>jcommon</artifactId>
+        </exclusion>
+        <!-- JSON and XML data binding is not used -->
+        <exclusion>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-core</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-databind</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-annotations</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.fasterxml.jackson.dataformat</groupId>
+          <artifactId>jackson-dataformat-xml</artifactId>
         </exclusion>
       </exclusions>
     </dependency>
+    <!-- QR codes in the reports; optional dependency of JasperReports -->
+    <dependency>
+      <groupId>com.google.zxing</groupId>
+      <artifactId>core</artifactId>
+      <version>3.5.4</version>
+    </dependency>
+
     <dependency>
       <groupId>net.sf.jasperreports</groupId>
       <artifactId>jasperreports-fonts</artifactId>
       <version>${jasperreports-fonts-version}</version>
-    </dependency>
-
-    <dependency>
-      <groupId>org.apache.pdfbox</groupId>
-      <artifactId>pdfbox</artifactId>
-      <version>${pdfbox-version}</version>
-    </dependency>
-
-    <!-- Referenced from within a report -->
-    <dependency>
-      <groupId>com.adobe.xmp</groupId>
-      <artifactId>xmpcore</artifactId>
-      <version>${xmpcore-version}</version>
     </dependency>
 
     <!-- java i18n http://code.google.com/p/gettext-commons/ -->
@@ -134,6 +123,21 @@
       <groupId>net.sf.barcode4j</groupId>
       <artifactId>barcode4j</artifactId>
       <version>${barcode4j-version}</version>
+      <exclusions>
+        <!-- Only needed for the command line and the Ant task -->
+        <exclusion>
+          <groupId>avalon-framework</groupId>
+          <artifactId>avalon-framework-impl</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>commons-cli</groupId>
+          <artifactId>commons-cli</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.apache.ant</groupId>
+          <artifactId>ant</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
     <!-- XPath evaluation in reports, see SaxonXPathExecuterFactory -->
