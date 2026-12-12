@@ -447,19 +447,19 @@
 						<font size="9" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA["<html><b>Rechnungssteller:</b><br>"
-+ ($F{biller.address.salutation} == null ? "" : ($F{biller.address.salutation}+"<br>"))
-+ ($F{biller.address.name} == null ? "" : ($F{biller.address.name}+"<br>"))
-+ ($F{biller.address.pobox} == null ? "" : ($F{biller.address.pobox}+"<br>"))
-+ ($F{biller.address.street} == null ? "" : ($F{biller.address.street}+"<br>"))
++ ($F{biller.address.salutation} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.salutation})+"<br>"))
++ ($F{biller.address.name} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.name})+"<br>"))
++ ($F{biller.address.pobox} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.pobox})+"<br>"))
++ ($F{biller.address.street} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.street})+"<br>"))
 + (($F{biller.address.zip} == null && $F{biller.address.town} == null) ? "" : 
-	(($F{biller.address.zip}==null?"":($F{biller.address.zip}+" "))+($F{biller.address.town}==null?"":$F{biller.address.town})+"<br>")
+	(($F{biller.address.zip}==null?"":(net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.zip})+" "))+($F{biller.address.town}==null?"":net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.town}))+"<br>")
   )
-+ ($F{biller.address.country} == null ? "" : ($F{biller.address.country}+"<br>"))
-+ ($F{biller.address.gln} == null ? "" : ("GLN: "+$F{biller.address.gln}+"<br>"))
-+ ($F{biller.address.phone} == null ? "" : ("Telefon: "+$F{biller.address.phone}+"<br>"))
-+ ($F{biller.address.email} == null ? "" : ("Email: "+$F{biller.address.email}+"<br>"))
-+ ($F{biller.address.contact} == null ? "" : ("Kontakt: "+$F{biller.address.contact}+"<br>"))
-+ ($F{biller.vatid} == null ? "" : ("USt.-ID: "+$F{biller.vatid}+"<br>"))
++ ($F{biller.address.country} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.country})+"<br>"))
++ ($F{biller.address.gln} == null ? "" : ("GLN: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.gln})+"<br>"))
++ ($F{biller.address.phone} == null ? "" : ("Telefon: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.phone})+"<br>"))
++ ($F{biller.address.email} == null ? "" : ("Email: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.email})+"<br>"))
++ ($F{biller.address.contact} == null ? "" : ("Kontakt: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.address.contact})+"<br>"))
++ ($F{biller.vatid} == null ? "" : ("USt.-ID: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.vatid})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -471,20 +471,20 @@
 						<font size="9" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA["<html><b>Rechnungsempfänger:</b><br>"
-+ ($F{invoicerecipient.address.salutation} == null ? "" : ($F{invoicerecipient.address.salutation}+"<br>"))
-+ ($F{invoicerecipient.address.name} == null ? "" : ($F{invoicerecipient.address.name}+"<br>"))
-+ ($F{invoicerecipient.address.pobox} == null ? "" : ($F{invoicerecipient.address.pobox}+"<br>"))
-+ ($F{invoicerecipient.address.street} == null ? "" : ($F{invoicerecipient.address.street}+"<br>"))
++ ($F{invoicerecipient.address.salutation} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.salutation})+"<br>"))
++ ($F{invoicerecipient.address.name} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.name})+"<br>"))
++ ($F{invoicerecipient.address.pobox} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.pobox})+"<br>"))
++ ($F{invoicerecipient.address.street} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.street})+"<br>"))
 + (($F{invoicerecipient.address.zip} == null && $F{invoicerecipient.address.town} == null) ? "" : 
-	(($F{invoicerecipient.address.zip}==null?"":($F{invoicerecipient.address.zip}+" "))+($F{invoicerecipient.address.town}==null?"":$F{invoicerecipient.address.town})+"<br>")
+	(($F{invoicerecipient.address.zip}==null?"":(net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.zip})+" "))+($F{invoicerecipient.address.town}==null?"":net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.town}))+"<br>")
   )
-+ ($F{invoicerecipient.address.country} == null ? "" : ($F{invoicerecipient.address.country}+"<br>"))
-+ ($F{invoicerecipient.address.gln} == null ? "" : ("GLN: "+$F{invoicerecipient.address.gln}+"<br>"))
-+ ($F{invoicerecipient.address.phone} == null ? "" : ("Telefon: "+$F{invoicerecipient.address.phone}+"<br>"))
-+ ($F{invoicerecipient.address.email} == null ? "" : ("Email: "+$F{invoicerecipient.address.email}+"<br>"))
-+ ($F{invoicerecipient.address.contact} == null ? "" : ("Kontakt: "+$F{invoicerecipient.address.contact}+"<br>"))
-+ ($F{invoicerecipient.vatid} == null ? "" : ("USt.-ID: "+$F{invoicerecipient.vatid}+"<br>"))
-+ ($F{invoicerecipient.billerid} == null ? "" : ("Kundennummer: "+$F{invoicerecipient.billerid}+"<br>"))
++ ($F{invoicerecipient.address.country} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.country})+"<br>"))
++ ($F{invoicerecipient.address.gln} == null ? "" : ("GLN: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.gln})+"<br>"))
++ ($F{invoicerecipient.address.phone} == null ? "" : ("Telefon: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.phone})+"<br>"))
++ ($F{invoicerecipient.address.email} == null ? "" : ("Email: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.email})+"<br>"))
++ ($F{invoicerecipient.address.contact} == null ? "" : ("Kontakt: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.address.contact})+"<br>"))
++ ($F{invoicerecipient.vatid} == null ? "" : ("USt.-ID: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.vatid})+"<br>"))
++ ($F{invoicerecipient.billerid} == null ? "" : ("Kundennummer: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.billerid})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true">
@@ -497,18 +497,18 @@
 						<font size="9" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA["<html><b>Lieferadresse:</b><br>"
-+ ($F{delivery.address.salutation} == null ? "" : ($F{delivery.address.salutation}+"<br>"))
-+ ($F{delivery.address.name} == null ? "" : ($F{delivery.address.name}+"<br>"))
-+ ($F{delivery.address.pobox} == null ? "" : ($F{delivery.address.pobox}+"<br>"))
-+ ($F{delivery.address.street} == null ? "" : ($F{delivery.address.street}+"<br>"))
++ ($F{delivery.address.salutation} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.salutation})+"<br>"))
++ ($F{delivery.address.name} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.name})+"<br>"))
++ ($F{delivery.address.pobox} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.pobox})+"<br>"))
++ ($F{delivery.address.street} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.street})+"<br>"))
 + (($F{delivery.address.zip} == null && $F{delivery.address.town} == null) ? "" : 
-	(($F{delivery.address.zip}==null?"":($F{delivery.address.zip}+" "))+($F{delivery.address.town}==null?"":$F{delivery.address.town})+"<br>")
+	(($F{delivery.address.zip}==null?"":(net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.zip})+" "))+($F{delivery.address.town}==null?"":net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.town}))+"<br>")
   )
-+ ($F{delivery.address.country} == null ? "" : ($F{delivery.address.country}+"<br>"))
-+ ($F{delivery.address.gln} == null ? "" : ("GLN: "+$F{delivery.address.gln}+"<br>"))
-+ ($F{delivery.address.phone} == null ? "" : ("Telefon: "+$F{delivery.address.phone}+"<br>"))
-+ ($F{delivery.address.email} == null ? "" : ("Email: "+$F{delivery.address.email}+"<br>"))
-+ ($F{delivery.address.contact} == null ? "" : ("Kontakt: "+$F{delivery.address.contact}+"<br>"))
++ ($F{delivery.address.country} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.country})+"<br>"))
++ ($F{delivery.address.gln} == null ? "" : ("GLN: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.gln})+"<br>"))
++ ($F{delivery.address.phone} == null ? "" : ("Telefon: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.phone})+"<br>"))
++ ($F{delivery.address.email} == null ? "" : ("Email: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.email})+"<br>"))
++ ($F{delivery.address.contact} == null ? "" : ("Kontakt: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.address.contact})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -521,20 +521,20 @@
 						<font size="9" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA["<html><b>Besteller:</b><br>"
-+ ($F{orderingparty.address.salutation} == null ? "" : ($F{orderingparty.address.salutation}+"<br>"))
-+ ($F{orderingparty.address.name} == null ? "" : ($F{orderingparty.address.name}+"<br>"))
-+ ($F{orderingparty.address.pobox} == null ? "" : ($F{orderingparty.address.pobox}+"<br>"))
-+ ($F{orderingparty.address.street} == null ? "" : ($F{orderingparty.address.street}+"<br>"))
++ ($F{orderingparty.address.salutation} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.salutation})+"<br>"))
++ ($F{orderingparty.address.name} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.name})+"<br>"))
++ ($F{orderingparty.address.pobox} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.pobox})+"<br>"))
++ ($F{orderingparty.address.street} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.street})+"<br>"))
 + (($F{orderingparty.address.zip} == null && $F{orderingparty.address.town} == null) ? "" : 
-	(($F{orderingparty.address.zip}==null?"":($F{orderingparty.address.zip}+" "))+($F{orderingparty.address.town}==null?"":$F{orderingparty.address.town})+"<br>")
+	(($F{orderingparty.address.zip}==null?"":(net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.zip})+" "))+($F{orderingparty.address.town}==null?"":net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.town}))+"<br>")
   )
-+ ($F{orderingparty.address.country} == null ? "" : ($F{orderingparty.address.country}+"<br>"))
-+ ($F{orderingparty.address.gln} == null ? "" : ("GLN: "+$F{orderingparty.address.gln}+"<br>"))
-+ ($F{orderingparty.address.phone} == null ? "" : ("Telefon: "+$F{orderingparty.address.phone}+"<br>"))
-+ ($F{orderingparty.address.email} == null ? "" : ("Email: "+$F{orderingparty.address.email}+"<br>"))
-+ ($F{orderingparty.address.contact} == null ? "" : ("Kontakt: "+$F{orderingparty.address.contact}+"<br>"))
-+ ($F{orderingparty.vatid} == null ? "" : ("USt.-ID: "+$F{orderingparty.vatid}+"<br>"))
-+ ($F{orderingparty.billerid} == null ? "" : ("Kundennummer: "+$F{orderingparty.billerid}+"<br>"))
++ ($F{orderingparty.address.country} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.country})+"<br>"))
++ ($F{orderingparty.address.gln} == null ? "" : ("GLN: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.gln})+"<br>"))
++ ($F{orderingparty.address.phone} == null ? "" : ("Telefon: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.phone})+"<br>"))
++ ($F{orderingparty.address.email} == null ? "" : ("Email: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.email})+"<br>"))
++ ($F{orderingparty.address.contact} == null ? "" : ("Kontakt: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.address.contact})+"<br>"))
++ ($F{orderingparty.vatid} == null ? "" : ("USt.-ID: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.vatid})+"<br>"))
++ ($F{orderingparty.billerid} == null ? "" : ("Kundennummer: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.billerid})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
@@ -584,7 +584,7 @@
 						<font size="9" isBold="false"/>
 						<paragraph tabStopWidth="150"/>
 					</textElement>
-					<textFieldExpression><![CDATA["<br><b>Allgemeine Hinweise zur Rechnung:</b><br>" + $F{document.comment} + " " + $F{additionalinfo}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["<br><b>Allgemeine Hinweise zur Rechnung:</b><br>" + net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{document.comment}) + " " + net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{additionalinfo})]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

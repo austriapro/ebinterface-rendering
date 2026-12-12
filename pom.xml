@@ -39,6 +39,7 @@
     <java.version>21</java.version>
     <barcode4j-version>2.1</barcode4j-version>
     <batik-bridge-version>1.20</batik-bridge-version>
+    <commons-secure-xml-version>1.1.1</commons-secure-xml-version>
     <gettext-commons-version>0.9.8</gettext-commons-version>
     <jasperreports-version>6.21.5</jasperreports-version>
     <jasperreports-fonts-version>6.0.0</jasperreports-fonts-version>
@@ -138,6 +139,13 @@
           <artifactId>ant</artifactId>
         </exclusion>
       </exclusions>
+    </dependency>
+
+    <!-- Secure parsing of the XML to render -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-secure-xml</artifactId>
+      <version>${commons-secure-xml-version}</version>
     </dependency>
 
     <!-- XPath evaluation in reports, see SaxonXPathExecuterFactory -->

@@ -27,3 +27,8 @@ v2.0.0 - work in progress
 * Removed the unused dependencies PDFBox and xmpcore, and excluded the unused transitive dependencies for charts, JSON/XML data binding and the barcode4j command line
 * The jaspersoft repositories are no longer needed
 * Updated Batik to 1.20
+* Security: field values of the documents are now HTML encoded within the HTML markup text fields of the sample reports, so that a document cannot inject links or formatting into the PDF
+* Security: the XML to render is parsed with a parser from [Apache Commons Secure XML](https://commons.apache.org/proper/commons-secure-xml/) that never resolves external resources and additionally rejects any DOCTYPE, independent of the JasperReports configuration
+* Fixed a `StackOverflowError` for very deeply nested XML documents
+* `Translator` no longer writes line breaks from the document into the log and is now thread-safe
+* Fixed the VAT rate of line items and reductions not being shown, if the text did not fit into the cell, e.g. `(AA) 13,00` (issue #2)
