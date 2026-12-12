@@ -33,7 +33,9 @@ import net.sf.jasperreports.engine.JRException;
  * elements and attributes by their unprefixed local names, independent of the namespace and
  * prefix used in the ebInterface document. Therefore the document is parsed namespace aware and
  * copied into a document without any namespaces: all elements and attributes only keep their
- * local name and all namespace declarations are dropped.<br>
+ * local name and all namespace declarations are dropped. All text and attribute values are trimmed and
+ * values that are empty afterwards are dropped, so that e.g. <code>&lt;DeliveryID&gt; &lt;/DeliveryID&gt;</code>
+ * is handled as if no value was present.<br>
  * The XML usually comes from an untrusted source. It is therefore parsed with a parser that does
  * not accept a DOCTYPE and does not resolve any external resources, independent of the
  * JasperReports configuration.
@@ -109,9 +111,10 @@ public final class LocalNameDocumentHelper
               if (XMLConstants.XMLNS_ATTRIBUTE_NS_URI.equals (aAttr.getNamespaceURI ()))
                 continue;
               final String sName = _getLocalName (aAttr);
+              final String sValue = aAttr.getValue ().trim ();
               // On a name clash after removing the prefixes, the first attribute wins
-              if (!aDstElement.hasAttribute (sName))
-                aDstElement.setAttribute (sName, aAttr.getValue ());
+              if (!sValue.isEmpty () && !aDstElement.hasAttribute (sName))
+                aDstElement.setAttribute (sName, sValue);
             }
             aTask.aDstParent ().appendChild (aDstElement);
             aTasks.push (new CopyTask (aChild, aDstElement));
@@ -119,8 +122,13 @@ public final class LocalNameDocumentHelper
           }
           case Node.TEXT_NODE:
           case Node.CDATA_SECTION_NODE:
-            aTask.aDstParent ().appendChild (aDstDoc.createTextNode (aChild.getNodeValue ()));
+          {
+            final String sText = aChild.getNodeValue ().trim ();
+            // An element without text is read as null by the reports
+            if (!sText.isEmpty ())
+              aTask.aDstParent ().appendChild (aDstDoc.createTextNode (sText));
             break;
+          }
           default:
             // Comments, processing instructions etc. are not relevant for the reports
             break;
