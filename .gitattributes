@@ -30,6 +30,7 @@
 *.dll           binary
 *.ear           binary
 *.gif           binary
+*.icc           binary
 *.ico           binary
 *.jar           binary
 *.jpg           binary
