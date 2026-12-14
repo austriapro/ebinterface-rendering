@@ -37,14 +37,16 @@
 
   <properties>
     <java.version>21</java.version>
+    
     <barcode4j-version>2.1</barcode4j-version>
     <batik-bridge-version>1.20</batik-bridge-version>
     <commons-secure-xml-version>1.1.1</commons-secure-xml-version>
     <gettext-commons-version>0.9.8</gettext-commons-version>
     <jasperreports-version>6.21.5</jasperreports-version>
     <jasperreports-fonts-version>6.0.0</jasperreports-fonts-version>
-    <ph-commons-version>12.9.1</ph-commons-version>
+    <ph-commons-version>12.9.2</ph-commons-version>
     <saxon-he-version>13.1</saxon-he-version>
+    <zxing.version>3.5.4</zxing.version>
   </properties>
 
 
@@ -103,7 +105,7 @@
     <dependency>
       <groupId>com.google.zxing</groupId>
       <artifactId>core</artifactId>
-      <version>3.5.4</version>
+      <version>${zxing.version}</version>
     </dependency>
 
     <dependency>
