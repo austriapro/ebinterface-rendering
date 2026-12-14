@@ -14,7 +14,7 @@ For this project the Google code style is used. Please [download the code style 
 
 # News and noteworthy
 
-v2.0.0 - work in progress
+v2.0.0 - 2026-12-14
 * Java 21 is now the minimum requirement (was Java 1.8)
 * Removed the ZUGFeRD support (`ZugferdRenderer`, the packages `at.austriapro.rendering.postprocessor` and `at.austriapro.rendering.schema`) together with the ZUGFeRD sample report.
   This also removes the XML parsing of `ZugferdPostprocessor`, which was vulnerable to XML External Entity (XXE) attacks in v1.0.0 and v1.0.1
