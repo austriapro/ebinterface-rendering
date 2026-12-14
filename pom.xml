@@ -190,4 +190,27 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>com.mycila</groupId>
+        <artifactId>license-maven-plugin</artifactId>
+        <configuration>
+          <mapping>
+            <!-- JasperReports report definitions -->
+            <jrxml>XML_STYLE</jrxml>
+          </mapping>
+          <licenseSets>
+            <licenseSet>
+              <excludes combine.children="append">
+                <!-- ICC colour profiles -->
+                <exclude>**/*.icc</exclude>
+              </excludes>
+            </licenseSet>
+          </licenseSets>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
